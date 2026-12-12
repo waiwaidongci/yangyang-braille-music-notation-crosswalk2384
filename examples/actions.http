@@ -205,3 +205,38 @@ Content-Type: application/json
 {
   "scope": "reading-room-score"
 }
+
+###
+
+# 13. Roll up reading loss by source table into an immutable delivery order.
+# Expected HTTP 200; an Idempotency-Key makes a retry return the same order.
+POST {{base}}/v1/actions/roll-up-reading-loss
+Content-Type: application/json
+Idempotency-Key: reading-loss-order-1
+
+{
+  "scope": "reading-room-score"
+}
+
+###
+
+# 14. Read the delivery order back by its order number.
+POST {{base}}/v1/actions/read-reading-loss-order
+Content-Type: application/json
+
+{
+  "scope": "reading-room-score",
+  "order": 1
+}
+
+###
+
+# 15. Re-read the per-table hit evidence behind a failed inquiry.
+POST {{base}}/v1/actions/read-rollup-evidence
+Content-Type: application/json
+
+{
+  "scope": "reading-room-score",
+  "order": 1,
+  "limit": 20
+}

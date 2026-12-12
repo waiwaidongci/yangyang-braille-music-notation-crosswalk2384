@@ -6,6 +6,12 @@
 
 在新库运行 `python3 -m service demo`。西语表的一个六点单元同时对应两个音高。更正其中一个后，报告降级解除，其原始查询还可读取更正前的结果。示例数据构造于 `fixtures/reading-room-crosswalk.json`。
 
+## 阅读损失汇整
+
+`roll-up-reading-loss` 以阅览留痕和当前公开谱文为输入，按来源表汇整阅读损失与待修谱文，并生成一张可按单号回读的发放单。每张来源表分别报出实际受阻的查询次数和仍会造成歧义的谱文位置；一次失败同时命中两张表时，两表都保留可回查的命中证据，全册总损失只记一次。
+
+来源表区分四种状态：无样本 `empty`、有样本但未命中本表 `evidence_insufficient`、有命中且零损失 `clear`、存在受阻或歧义 `degraded`。服务据此决定整册等齐（`full_consolidation`）还是先发能交代清楚的表（`partial_release`），发放单写清本次发放的来源表、仍需补查的表和待修谱文。单次汇整最多处理 8 张表、160 条谱文和 40 次查询，超出部分排队进入下一次；发放单不可变，晚到的留痕进入下一次汇整，原单仍按原内容回读。`read-rollup-evidence` 按单号回查命中证据，`read-reading-loss-order` 与 `list-reading-loss-orders` 回读发放单。
+
 ## 边界与退化
 
 - 拒收空白盲文单元及八点单元。

@@ -47,6 +47,7 @@ service/             业务服务包
     projection.py      Fold deliveries into versioned source indexes with per-entity revision fences.
     semantics.py       Resolve Braille music token crosswalks without losing notation context.
     verify.py          Compute coverage checks from the durable read model and compare successive reports.
+    rollup.py          Consolidate reading loss and ambiguous score lines by source table into immutable orders.
     workflow.py        Expose publication, integrity checking, and contextual reading-room actions.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入

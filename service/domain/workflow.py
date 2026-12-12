@@ -1,5 +1,5 @@
 """Expose publication, integrity checking, and contextual reading-room actions."""
-from . import intake, locator, projection, semantics, verify
+from . import intake, locator, projection, rollup, semantics, verify
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     projection.setup(db)
     verify.setup(db)
     locator.setup(db)
+    rollup.setup(db)
 
 
 ACTIONS = {
@@ -37,6 +38,12 @@ ACTIONS = {
     'open-repair-case': verify.open_case,
     'resolve-repair-case': verify.finish_case,
     'track-recurring-findings': verify.recurring_issues,
+    'roll-up-reading-loss': rollup.consolidate,
+    'read-reading-loss-order': rollup.read_order,
+    'list-reading-loss-orders': rollup.list_orders,
+    'read-rollup-evidence': rollup.read_evidence,
 }
 
-REPLAY_ACTIONS = set()
+# Consolidation is a write action that supports idempotent retries. Reads are
+# deliberately left out so they always re-read the current durable state.
+REPLAY_ACTIONS = {'roll-up-reading-loss'}
